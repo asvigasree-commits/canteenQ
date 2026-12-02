@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CanteenQ</title>
+
+    <!-- Connect the CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website heading -->
+    <header class="site-header">
+        <div class="brand">
+            <div class="brand-icon">🍽️</div>
+
+            <div>
+                <h2>CanteenQ</h2>
+                <p>Your food. Your time.</p>
+            </div>
+        </div>
+
+        <p class="header-note">Campus food ordering made easy</p>
+    </header>
+
+
+    <!-- Buttons to move between website pages -->
+    <nav class="navigation">
+        <button class="nav-button active" data-page="home">Home</button>
+        <button class="nav-button" data-page="menu">Food Menu</button>
+        <button class="nav-button" data-page="cart">
+            My Cart (<span id="cart-count">0</span>)
+        </button>
+        <button class="nav-button" data-page="orders">My Orders</button>
+        <button class="nav-button" data-page="admin">Admin</button>
+    </nav>
+
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <section id="home-page" class="page">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">YOUR CAMPUS FOOD PARTNER</span>
+
+                    <h1>Good food.<br>No long queues!</h1>
+
+                    <p>
+                        Order your favourite food before your break
+                        and collect it without waiting in a long queue.
+                    </p>
+
+                    <button class="primary-button" data-go="menu">
+                        Explore food menu →
+                    </button>
+                </div>
+
+                <div class="hero-illustration">🥗</div>
+            </div>
+
+
+            <!-- Simple steps explaining how the website works -->
+            <div class="steps">
+
+                <div class="step-card">
+                    <span class="step-icon">📱</span>
+                    <h3>Choose your food</h3>
+                    <p>Browse the canteen menu.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-icon">🛒</span>
+                    <h3>Place your order</h3>
+                    <p>Select your pickup time.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-icon">🎉</span>
+                    <h3>Skip the queue</h3>
+                    <p>Collect your prepared food.</p>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Student favourites</h2>
+                    <p>Popular food items from our menu</p>
+                </div>
+
+                <button class="secondary-button" data-go="menu">
+                    View all →
+                </button>
+            </div>
+
+            <!-- JavaScript displays popular food here -->
+            <div id="popular-foods" class="food-grid"></div>
+
+        </section>
+
+
+        <!-- FOOD MENU PAGE -->
+        <section id="menu-page" class="page" hidden>
+
+            <div class="page-heading">
+                <h1>Today's food menu 🍴</h1>
+                <p>Choose something delicious for your break.</p>
+            </div>
+
+            <input
+                type="text"
+                id="food-search"
+                class="search-box"
+                placeholder="Search for food..."
+            >
+
+            <!-- JavaScript displays all food items here -->
+            <div id="food-menu" class="food-grid"></div>
+
+        </section>
+
+
+        <!-- CART PAGE -->
+        <section id="cart-page" class="page" hidden>
+
+            <div class="page-heading">
+                <h1>Your cart 🛒</h1>
+                <p>Check your food items before ordering.</p>
+            </div>
+
+            <div class="content-card">
+
+                <!-- Selected food items appear here -->
+                <div id="cart-items" class="cart-items">
+                    Your cart is empty.
+                </div>
+
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+
+                <label for="pickup-time">Choose pickup time</label>
+
+                <select id="pickup-time">
+                    <option>12:30 PM</option>
+                    <option>12:45 PM</option>
+                    <option>1:00 PM</option>
+                    <option>1:15 PM</option>
+                    <option>1:30 PM</option>
+                </select>
+
+                <button id="place-order-button" class="primary-button full-button">
+                    Place my order
+                </button>
+
+                <p id="cart-message" class="message"></p>
+
+            </div>
+        </section>
+
+
+        <!-- MY ORDERS PAGE -->
+        <section id="orders-page" class="page" hidden>
+
+            <div class="page-heading">
+                <h1>My orders 📦</h1>
+                <p>See the status of your food orders.</p>
+            </div>
+
+            <div id="orders-list" class="stack-list"></div>
+
+        </section>
+
+
+        <!-- ADMIN PAGE -->
+        <section id="admin-page" class="page" hidden>
+
+            <div class="page-heading">
+                <h1>Canteen dashboard</h1>
+                <p>View orders and update their status.</p>
+            </div>
+
+            <div id="admin-list" class="stack-list"></div>
+
+            <p class="small-note">
+                This is a demonstration admin page, not a secure login.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bottom of the website -->
+    <footer>
+        © 2026 CanteenQ · Made for a quicker campus break 💚
+    </footer>
+
+
+    <!-- Connect the JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
